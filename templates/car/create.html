@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Car</title>
+</head>
+<body>
+    <div>
+        <h1>Create Car</h1>
+    </div>
+
+    <form method='post' enctype="multipart/form-data">
+        {% csrf_token %}
+        <select name="brand_id" id="">
+            <option value="">Choose Brand</option>
+            {% for brand in brands  %}
+                <option value="{{brand.id}}">{{brand.name}}</option>
+            {% endfor %}
+        </select> <br>
+            <label for="model">Car model</label> <br>
+            <input type="text" name="model" id="" required> <br>
+
+            <label for="year">Car Year</label> <br>
+            <input type="number" name="year" id="" min='0' required> <br>
+
+            <label for="price">Car price</label> <br>
+            <input type="text" name="price" id="" min='0' required> <br>
+
+            <label for="photo">Car photo</label> <br>
+            <input type="file" name="photo" id="" accept="image/*"> <br>
+
+            <button type="submit">SAve car</button>
+
+    </form>
+    <a href="{% url "car_list" %}">Cancel</a>
+
+</body>
+</html>

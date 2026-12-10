@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method='post'>
+        {% csrf_token %}
+        <p>Are u sure tpo del;ete thios car {{car.model}}</p>
+        <button type='submit'>Delete</button>
+    </form>
+    <a href="{% url "car_list" %}">Cancel</a>
+</body>
+</html>

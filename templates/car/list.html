@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>Cars list</h1>
+    </div>
+    <a href="{% url "car_create" %}">Create car</a>
+    <div>
+        {% for car in cars %}
+            {% if car.photo %}  
+                <img src="{{car.photo.url}}" alt="{{car.model}}">
+            {% else %}
+                <p>Not image for this car</p>
+            {% endif %}
+            <div>
+                <span>{{car.brand.name}}</span>
+                <p>Model: {{car.model}}</p> 
+                <p>Year: {{car.year}}</p> 
+                <p>Price: {{car.price}}</p> 
+                <a href="{% url "car_update" car.id %}">Update car</a> <br>
+                <a href="{% url "car_delete" car.id %}">delete car</a> <br>
+            </div> <br>
+        {% empty %}
+            <p>Not cars yet</p>
+        {% endfor %}
+
+    </div>
+</body>
+</html>
